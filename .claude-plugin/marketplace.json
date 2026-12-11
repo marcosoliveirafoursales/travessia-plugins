@@ -1,0 +1,17 @@
+{
+  "name": "travessia",
+  "owner": {
+    "name": "Travessia"
+  },
+  "metadata": {
+    "description": "Plugins do Projeto Travessia para o Claude."
+  },
+  "plugins": [
+    {
+      "name": "travessia-direct",
+      "source": "./travessia-direct",
+      "description": "Acompanhe e opere o Direct e os Materiais do Travessia pelo Claude: relatórios, metas, rascunhos, páginas dos manuais e ações com confirmação.",
+      "version": "2.0.1"
+    }
+  ]
+}

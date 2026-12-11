@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "travessia-direct": {
+      "type": "http",
+      "url": "https://api-admin.momentotravessia.com.br/mcp",
+      "oauth": {
+        "clientId": "1kvp7en6kl2u1050c7l5rlplh",
+        "callbackPort": 8080
+      }
+    }
+  }
+}
