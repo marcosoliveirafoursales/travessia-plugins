@@ -19,7 +19,7 @@ O preço mora no cadastro e todas as páginas leem de lá. Nunca escreva preço 
 4. Mostre a prévia em tabela, hoje e depois, e diga o que acontece no checkout, nas páginas e no link antigo. Só confirme, com o código, depois do sim da pessoa.
 5. Leia a resposta:
    - `emRevisao`: a plataforma ainda está liberando a oferta nova. O preço de hoje continua e a troca acontece sozinha, em geral em menos de um minuto. Espere um pouco e chame `ver_oferta_atual`. Não edite de novo nesse meio tempo.
-   - `linkAntigoPendente`: o link antigo da plataforma continua vendendo pelo preço de antes. Passe os passos de `proximoPasso` para a pessoa: só ela consegue encerrar. Quando disser que encerrou, chame `conferir_link_antigo`.
+   - `linkAntigoPendente`: o link antigo da plataforma continua vendendo pelo preço de antes. Passe os passos de `proximoPasso` para a pessoa: só ela consegue encerrar. Quando disser que encerrou, chame `conferir_link_antigo`. Se ela preferir deixar vendendo, chame com `manter`.
    - recusa dizendo que a plataforma não aceitou mudar a oferta: pergunte se pode criar uma oferta nova e repita com `criarNova`.
 6. Termine com `simular_compra` para provar que o link de venda funciona.
 
@@ -29,11 +29,13 @@ Para voltar atrás, `desfazer_edicao_da_oferta`: volta só a última edição e 
 
 ## Outros pedidos
 
-- **Vendas:** `vendas_do_produto` lê as vendas pagas dos últimos 90 dias, por dia e por oferta. Se `ultimaChegouAoPainel` vier falso e a última venda for depois de `avisosDesde`, avise que o aviso de venda não está chegando.
+- **Vendas:** `vendas_do_produto` lê as vendas pagas dos últimos 90 dias, por dia e por oferta. Venda nova entra sozinha no painel, mesmo sem aviso da plataforma. `foraDoPainel` mostra ofertas antigas que ainda vendem: conte para a pessoa.
 - **Primeira oferta de um produto:** `criar_oferta`, mostrar o resumo e `publicar_oferta`, com confirmação.
 - **Fechar vendas ou abrir lista de espera:** `definir_produto` com `vendas` e `linkDaEspera`. Vale na hora e pede confirmação. O link direto da plataforma continua vendendo: avise.
 - **Trocar a imagem do produto:** `preparar_arquivo_da_greenn` com finalidade `capa`, enviar a imagem e depois `trocar_imagem_do_produto`, com confirmação. Muda no painel e no checkout.
-- **Divulgar:** passe sempre o `linkDeVenda` do produto, nunca o link da plataforma.
+- **Nome ou garantia que o comprador vê ao pagar:** `mudar_produto_no_checkout`, com confirmação. O nome das páginas é outro e muda em `definir_produto`.
+- **Apagar uma oferta em rascunho ou encerrada:** `apagar_oferta`, com confirmação. Oferta publicada precisa de `encerrar_oferta` antes.
+- **Divulgar:** use a skill `divulgar-produto`. Nunca passe o link da plataforma.
 
 Datas sempre no fuso de Brasília. "Até dia 31" quer dizer `2026-12-31T23:59:00-03:00`; confirme a hora com a pessoa.
 
