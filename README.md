@@ -4,7 +4,7 @@ Marketplace de plugins do Projeto Travessia para o Claude.
 
 ## Direct do Travessia
 
-Servidor MCP do admin (`https://api-admin.momentotravessia.com.br/mcp`) e 16 skills para operar o Direct, os Sites e os Materiais.
+Servidor MCP do admin (`https://api-admin.momentotravessia.com.br/mcp`) e 17 skills para operar o Direct, os Sites e os Materiais.
 O acesso exige login no admin do Travessia e estar em um dos grupos `mcp-leitura`, `mcp-edicao`, `mcp-publicacao`
 ou `admin`.
 
@@ -45,6 +45,7 @@ Para atualizar: `/plugin marketplace update travessia`.
 | `mudar-pagina` | mudar uma página do site, com prévia em link próprio e aprovação |
 | `nova-pagina` | criar uma página nova em um endereço próprio |
 | `mudar-preco` | preço, parcelas, promoção com data e link de compra |
+| `simular-compra` | provar o caminho de uma compra sem pagar, do link até o painel |
 | `usar-midia` | levar fotos e vídeos para a biblioteca e para as páginas |
 | `mudar-kit` | cores, blocos e regras da marca em todas as páginas |
 | `revisar-pagina` | conferir celular, Google, contraste, rastreio e oferta |
