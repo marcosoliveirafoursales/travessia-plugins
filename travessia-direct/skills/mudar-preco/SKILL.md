@@ -32,6 +32,7 @@ Para voltar atrás, `desfazer_edicao_da_oferta`: volta só a última edição e 
 - **Vendas:** `vendas_do_produto` lê as vendas pagas dos últimos 90 dias, por dia e por oferta. Se `ultimaChegouAoPainel` vier falso e a última venda for depois de `avisosDesde`, avise que o aviso de venda não está chegando.
 - **Primeira oferta de um produto:** `criar_oferta`, mostrar o resumo e `publicar_oferta`, com confirmação.
 - **Fechar vendas ou abrir lista de espera:** `definir_produto` com `vendas` e `linkDaEspera`. Vale na hora e pede confirmação. O link direto da plataforma continua vendendo: avise.
+- **Trocar a imagem do produto:** `preparar_arquivo_da_greenn` com finalidade `capa`, enviar a imagem e depois `trocar_imagem_do_produto`, com confirmação. Muda no painel e no checkout.
 - **Divulgar:** passe sempre o `linkDeVenda` do produto, nunca o link da plataforma.
 
 Datas sempre no fuso de Brasília. "Até dia 31" quer dizer `2026-12-31T23:59:00-03:00`; confirme a hora com a pessoa.
