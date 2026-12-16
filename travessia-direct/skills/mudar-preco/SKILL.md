@@ -1,23 +1,39 @@
 ---
 name: mudar-preco
-description: Muda preço, parcelas, formas de pagamento, link de compra ou monta uma promoção com data para começar e acabar em um produto do Travessia, e o preço novo aparece em todas as páginas. Use quando falarem de preço, promoção, desconto, oferta, lote, checkout, Black Friday, abrir ou fechar vendas e lista de espera.
+description: Muda a oferta de um produto do Travessia na página e no checkout juntos - preço, preço cheio, formas de pagamento, parcelas, juros, cupom ou uma promoção com data para começar e acabar - e mostra como estão a oferta e as vendas. Use quando falarem de preço, promoção, desconto, oferta, cupom, parcelas, Pix, boleto, PayPal, checkout, Black Friday, link antigo, quantas vendas teve, desfazer uma mudança de preço, abrir ou fechar vendas e lista de espera.
 ---
 
 # Preço e oferta
 
-O preço mora no cadastro e todas as páginas leem de lá. Nunca escreva preço na página.
+O preço mora no cadastro e todas as páginas leem de lá. Nunca escreva preço na página e nunca mexa direto na plataforma de venda: tudo passa pelo admin.
 
-1. Chame `ver_produto` (ou `listar_produtos`) e diga como está hoje: de, por, parcelas e até quando.
-2. Junte os dados da oferta: preço cheio (de), preço da oferta (por), parcelas e valor da parcela, formas de pagamento, link do checkout, início e fim. Não calcule parcela por conta própria: o valor certo está na plataforma de venda.
-3. A plataforma de venda acompanha: ao publicar, o admin cria lá uma oferta com o preço novo e troca o link sozinho. O link antigo da plataforma continua vendendo pelo preço de antes; avise a pessoa. Para divulgar, use o `linkDeVenda` do produto, que leva sempre à oferta atual.
-4. `criar_oferta`:
-   - promoção com prazo: oferta nova com `inicio` e `fim`. Quando acabar, o preço normal volta sozinho, se a oferta normal continuar publicada;
-   - mudança definitiva: mude a oferta normal.
-5. Mostre um resumo em tabela: hoje e depois. Chame `publicar_oferta`, mostre as páginas que mudam e peça o sim.
-6. Confirme com o código. Depois, rode `simular_compra` para provar que o link novo funciona. Na hora ou na data marcada, as páginas no ar se atualizam sozinhas.
+## Mudar um produto que já está à venda
 
-Datas sempre com o fuso de Brasília (`-03:00`). "Até dia 31" quer dizer `2026-12-31T23:59:00-03:00`; confirme a hora com a pessoa.
+1. Descubra o produto com `listar_produtos`. Chame `ver_oferta_atual` e diga como está hoje: preço, preço cheio, formas de pagamento, parcelas, quem paga os juros e cupom.
+2. Se `podeEditar` vier falso, explique o `motivo` e pare.
+3. Chame `editar_oferta` só com o que muda. Regras que mudam a resposta:
+   - `formas` é a lista completa que passa a valer, não só a que entrou ou saiu. Parta da lista de hoje.
+   - promoção leva `inicio` e `fim`, com `-03:00`. Quando acaba, o preço atual volta sozinho.
+   - sem prazo, não mande datas: vale na hora.
+   - não calcule parcela: o valor vem na prévia.
+4. Mostre a prévia em tabela, hoje e depois, e diga o que acontece no checkout, nas páginas e no link antigo. Só confirme, com o código, depois do sim da pessoa.
+5. Leia a resposta:
+   - `emRevisao`: a plataforma ainda está liberando a oferta nova. O preço de hoje continua e a troca acontece sozinha, em geral em menos de um minuto. Espere um pouco e chame `ver_oferta_atual`. Não edite de novo nesse meio tempo.
+   - `linkAntigoPendente`: o link antigo da plataforma continua vendendo pelo preço de antes. Passe os passos de `proximoPasso` para a pessoa: só ela consegue encerrar. Quando disser que encerrou, chame `conferir_link_antigo`.
+   - recusa dizendo que a plataforma não aceitou mudar a oferta: pergunte se pode criar uma oferta nova e repita com `criarNova`.
+6. Termine com `simular_compra` para provar que o link de venda funciona.
 
-Fechar vendas ou abrir lista de espera: `definir_produto` com `vendas` e `linkDaEspera`. Isso vale na hora e pede confirmação.
+Se a pessoa quiser deixar o link antigo vendendo, use `linkAntigo: manter`. O padrão é descontinuar.
+
+Para voltar atrás, `desfazer_edicao_da_oferta`: volta só a última edição e também pede confirmação.
+
+## Outros pedidos
+
+- **Vendas:** `vendas_do_produto` lê as vendas pagas dos últimos 90 dias, por dia e por oferta. Se `ultimaChegouAoPainel` vier falso e a última venda for depois de `avisosDesde`, avise que o aviso de venda não está chegando.
+- **Primeira oferta de um produto:** `criar_oferta`, mostrar o resumo e `publicar_oferta`, com confirmação.
+- **Fechar vendas ou abrir lista de espera:** `definir_produto` com `vendas` e `linkDaEspera`. Vale na hora e pede confirmação. O link direto da plataforma continua vendendo: avise.
+- **Divulgar:** passe sempre o `linkDeVenda` do produto, nunca o link da plataforma.
+
+Datas sempre no fuso de Brasília. "Até dia 31" quer dizer `2026-12-31T23:59:00-03:00`; confirme a hora com a pessoa.
 
 Contagem regressiva só com prazo de verdade. Nada de urgência falsa.
