@@ -14,4 +14,8 @@ description: Coloca fotos e vídeos na biblioteca do site do Travessia e nas pá
 
 Na prévia, confira se o rosto não foi cortado no celular. Foto muito rosada foge da paleta: avise e sugira outra.
 
+Se a biblioteca está vazia ou falta uma imagem que já aparece no site, `trazer_imagens_das_paginas` copia as que as páginas usam. Repita até `faltam` zerar.
+
+Para trocar uma foto em todas as páginas de uma vez, envie a nova e chame `trocar_imagem_nas_paginas`. Ela entra recortada no mesmo formato da antiga: mostre as prévias e confira os rostos antes de publicar.
+
 Para corrigir o texto que descreve a imagem, `ajustar_midia`. Para apagar, `apagar_midia`, com confirmação: só funciona se nenhuma página usa o arquivo.
