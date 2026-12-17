@@ -13,3 +13,5 @@ description: Coloca fotos e vídeos na biblioteca do site do Travessia e nas pá
 6. Para usar na página, siga a skill `mudar-pagina`. Foto em `<img src="midia:nome">`, vídeo em `<video data-midia="nome" controls>`.
 
 Na prévia, confira se o rosto não foi cortado no celular. Foto muito rosada foge da paleta: avise e sugira outra.
+
+Para corrigir o texto que descreve a imagem, `ajustar_midia`. Para apagar, `apagar_midia`, com confirmação: só funciona se nenhuma página usa o arquivo.

@@ -19,3 +19,5 @@ A automação sempre nasce em rascunho. Nunca ative nesta skill: ativar é com a
 7. Termine dizendo o nome da automação, o que ela faz em uma frase e o que ainda falta. Lembre que ela está em rascunho e pode ser revisada no admin.
 
 Textos de exemplo devem ser genéricos. Não use emoji a menos que a pessoa peça.
+
+Se a nova é parecida com uma que já existe, comece por `duplicar_automacao` e mude só o que é diferente.

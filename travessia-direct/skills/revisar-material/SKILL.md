@@ -19,3 +19,5 @@ description: Revisa um material (página de manual gratuito) do Travessia com ol
    - **Números** (se no ar): botões com muito clique e pouca venda, botões sem clique, origem das visitas.
 3. Mostre a lista com a sugestão de texto de cada correção. Aplique as aprovadas com `trocar_trechos` (ou `salvar_pagina` para mudanças grandes). Não mude o `data-botao` de botões que já estão no ar.
 4. Mande o link da prévia e diga o que mudou. Publicar só com a confirmação da pessoa.
+
+Para ver quem mudou o quê, `versoes_do_material`; para voltar a uma versão, `restaurar_versao`. Para tirar do ar, `despublicar_material`, com confirmação.

@@ -15,3 +15,5 @@ description: Confere uma página do site do Travessia como um visitante veria, n
    - botões com visita e sem clique.
 4. Responda com no máximo cinco pontos, do mais importante ao menos, cada um com o texto sugerido.
 5. Aplique só o que a pessoa aprovar, pela skill `mudar-pagina`.
+
+Para saber se um botão está escondido, longe do topo ou repetido, `raio_x_da_pagina` mostra onde cada um fica. Para saber de onde as pessoas chegam e se alguma página está sem entrada ou sem saída, `mapa_dos_sites`.

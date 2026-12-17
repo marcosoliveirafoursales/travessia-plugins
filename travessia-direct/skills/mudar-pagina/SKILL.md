@@ -16,3 +16,10 @@ Quem pede não é da área técnica. Fale em português simples e mostre, em vez
 7. Com o sim da pessoa, chame `publicar_site`, confirme com o código e mande o endereço final. Se ela pedir ajuste, volte ao passo 3.
 
 Nunca publique sem um sim claro para aquela versão. Se a pessoa não tiver permissão de publicar, mande o link da prévia para ela passar à Denise.
+
+## Outros pedidos
+
+- **Arquivo que não é foto nem vídeo** (PDF, fonte, imagem pronta): `preparar_arquivo_do_site`. Para tirar um arquivo, `apagar_arquivo_do_site`.
+- **Desistir da prévia:** `descartar_previa_site`, com confirmação. O que está no ar não muda.
+- **Nome do site ou pixel da Meta:** `ajustar_site`, com confirmação.
+- **Apagar uma página:** precisa estar fora do ar (`despublicar_site`) e depois `apagar_site`, com confirmação. Não tem volta: diga isso antes.
