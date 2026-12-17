@@ -34,6 +34,7 @@ Para voltar atrás, `desfazer_edicao_da_oferta`: volta só a última edição e 
 - **Fechar vendas ou abrir lista de espera:** `definir_produto` com `vendas` e `linkDaEspera`. Vale na hora e pede confirmação. O link direto da plataforma continua vendendo: avise.
 - **Trocar a imagem do produto:** `preparar_arquivo_da_greenn` com finalidade `capa`, enviar a imagem e depois `trocar_imagem_do_produto`, com confirmação. Muda no painel e no checkout.
 - **Nome ou garantia que o comprador vê ao pagar:** `mudar_produto_no_checkout`, com confirmação. O nome das páginas é outro e muda em `definir_produto`.
+- **Encerrar uma oferta:** `encerrar_oferta`. O produto nunca fica sem preço: se ela for a única, a recusa traz as candidatas. Pergunte à pessoa quem entra no lugar, sem escolher por ela, e chame de novo com `quemAssume` ou com `por`, que cria uma oferta nova. Para parar de vender de vez, feche as vendas com `definir_produto`.
 - **Apagar uma oferta em rascunho ou encerrada:** `apagar_oferta`, com confirmação. Oferta publicada precisa de `encerrar_oferta` antes.
 - **Divulgar:** use a skill `divulgar-produto`. Nunca passe o link da plataforma.
 
