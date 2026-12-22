@@ -12,11 +12,14 @@ Tudo passa pelo painel. Nunca mexa direto na plataforma de venda.
 3. Categoria: `categorias_da_greenn`. Sugira uma e confirme.
 4. Arquivo e capa: `preparar_arquivo_da_greenn`, um envio para cada. Se não der para enviar daqui, mande o link para a pessoa enviar.
 5. `criar_produto_na_greenn`. Mostre a prévia e só confirme depois do sim. O produto nasce vendendo no link do checkout.
-6. Ligue às páginas com `vincular_produto`. Para trocar um produto por outro em todos os botões, `trocar_produto_do_site`; depois revise e publique pela skill `mudar-pagina`.
-7. Termine com a skill `simular-compra`.
+6. Cadastre no painel o que acabou de nascer na plataforma: `definir_produto` com `plataforma: greenn`, `criar_oferta` com o preço e o `link` que vieram na resposta, e `publicar_oferta`, com confirmação. Sem isso o produto não entra em nenhuma página nem ganha link de venda.
+7. Ligue às páginas com `vincular_produto`. O botão e o preço entram pela skill `mudar-pagina`. Para trocar um produto por outro em todos os botões, `trocar_produto_do_site`; depois revise e publique.
+8. Termine com a skill `simular-compra` e passe o `linkDeVenda`, nunca o link da plataforma.
 
-Se o produto já existe na plataforma, não crie outro: ache a oferta com `ofertas_da_plataforma`, cadastre com `definir_produto` e use `criar_oferta` com o link dela.
+Página e produto novos ao mesmo tempo: crie a página primeiro (`nova-pagina`), porque o endereço dela é pedido no passo 5, e volte a ela para pôr o preço e o botão.
 
-Para apagar, `apagar_produto`, com confirmação. Ele recusa se alguma página ou material usa o produto e diz onde. O checkout na plataforma continua vendendo até a pessoa encerrar lá: avise.
+Se o produto já existe na plataforma, não crie outro: ache a oferta com `ofertas_da_plataforma`, cadastre com `definir_produto`, use `criar_oferta` com o link dela e `publicar_oferta`.
+
+Para apagar, `apagar_produto`, com confirmação. Ele recusa se alguma página ou material usa o produto e diz onde. O checkout na plataforma continua vendendo até a pessoa desativar o produto lá: avise.
 
 Curso com aulas em vídeo ainda não entra por aqui. Diga isso em vez de tentar.
